@@ -1,11 +1,3 @@
-/* ============ Fonts ============
-   The original uses OffBit Bold (headings) and Calibre (body), both licensed fonts.
-   If you buy/download them, put the files in /fonts and these @font-face rules will
-   pick them up; otherwise the free Google Fonts stand-ins are used. */
-@font-face { font-family: "OffBit"; src: url(fonts/OffBit-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Calibre"; src: url(fonts/Calibre-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Calibre"; src: url(fonts/Calibre-Semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-
 /* ============ Design tokens ============ */
 :root {
   --primary: 0, 0, 0;
@@ -26,7 +18,7 @@
   --theme: var(--secondary);
   --gradient: linear-gradient(90deg, #db770a, #5cc566);
 
-  --primary-font: "Calibre", "Hanken Grotesk", sans-serif;
+  --primary-font: "Hanken Grotesk", sans-serif;
   /* Heading font. Alternatives to try: "Fredoka" (rounded, playful), "Space Grotesk" (clean, techy) */
   --secondary-font: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
 
