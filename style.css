@@ -507,3 +507,5 @@ ol > li + li { margin-top: 2rem; }
   box-shadow: 2px 2px 0 rgb(var(--ink)); font-family: var(--secondary-font); font-weight: 700; font-size: .8rem;
 }
 .page--content .keywords li::before { content: none; }
+/* Landing page: room under the profile icons when the About text makes the page scroll */
+#site.no-toolbar .front-logos { padding-bottom: 1.2rem; }
