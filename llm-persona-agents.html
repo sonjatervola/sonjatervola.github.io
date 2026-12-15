@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Persona Agents – Sonja Tervola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts: Bricolage Grotesque (headings, menu, buttons) + Hanken Grotesk (body text) -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,600;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site" class="no-toolbar">
+
+  <!-- Title (top left) -->
+  <header class="header">
+    <h1><a href="index.html">Sonja Tervola</a></h1>
+    <p>A short tagline about you goes here</p>
+  </header>
+
+  <!-- Left menu -->
+  <aside class="menu">
+    <nav id="menu-nav">
+      <a class="nav-link" href="index.html"><span>About</span></a>
+      <a class="nav-link" href="files/CV_SonjaTervola_Dec2026.pdf" target="_blank" rel="noopener"><span>CV</span></a>
+      <a class="nav-link" aria-current="page" href="projects.html"><span>Projects</span></a>
+      <a class="nav-link" href="publications.html"><span>Publications</span></a>
+      <a class="nav-link" href="talks.html"><span>Talks &amp; Press</span></a>
+      <a class="nav-link" href="teaching.html"><span>Teaching</span></a>
+      <a class="nav-link" href="community.html"><span>Community Engagement</span></a>
+      <a class="nav-link" href="news.html"><span>News</span></a>
+    </nav>
+    <button class="nav-toggle" aria-controls="menu-nav">
+      <span class="line"></span><span class="line"></span><span class="line"></span>
+      <span class="visually-hidden">Main navigation</span>
+    </button>
+  </aside>
+
+  <!-- Bottom-left: contact and profiles -->
+  <div class="front-logos">
+    <a href="mailto:smht2@cam.ac.uk" class="footer-mark email-link"><canvas class="crayon-icon" data-icon="email" aria-hidden="true"></canvas><strong>smht2@cam.ac.uk</strong></a>
+    <nav class="profiles" aria-label="Profiles">
+      <a href="https://www.linkedin.com/in/sonja-tervola/" target="_blank" rel="noopener" title="LinkedIn"><canvas class="crayon-icon" data-icon="linkedin" aria-hidden="true"></canvas><span class="visually-hidden">LinkedIn</span></a>
+      <a href="https://scholar.google.com/citations?user=n9snfOcAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><canvas class="crayon-icon" data-icon="scholar" aria-hidden="true"></canvas><span class="visually-hidden">Google Scholar</span></a>
+      <!-- TODO: add your ORCID and ResearchGate profile addresses -->
+      <a href="#" target="_blank" rel="noopener" title="ORCID"><canvas class="crayon-icon" data-icon="orcid" aria-hidden="true"></canvas><span class="visually-hidden">ORCID</span></a>
+      <a href="#" target="_blank" rel="noopener" title="ResearchGate"><canvas class="crayon-icon" data-icon="researchgate" aria-hidden="true"></canvas><span class="visually-hidden">ResearchGate</span></a>
+    </nav>
+  </div>
+
+  <!-- Crayon doodle strip (top right, where the icon row was). Drawn by crayon.js -->
+  <div class="doodle">
+    <canvas id="doodle" role="img" aria-label="A child-like crayon drawing" title="Click for a new drawing"></canvas>
+  </div>
+
+  <!-- Main content box -->
+  <main id="main">
+    <article class="content--container">
+      <div class="page--content project-page">
+        <a class="back-link" href="projects.html">← All projects</a>
+        <header>
+          <h1>LLM Persona Agents</h1>
+          <p class="project-meta"><span class="status status--completed">Completed</span></p>
+          <p class="subheading">LLM Persona Agents for Behavioural 3D Building Information Model (BIM) Simulation</p>
+        </header>
+
+        <h2 class="has-gradient-color">Project Summary</h2>
+        <p>This was a research project I led as my master’s thesis, done in collaboration with Trimble Inc. and Aalto University, and supervised by Prof. Marko Nieminen.</p>
+        <p>Understanding user behaviour is central to human-centred technologies such as Building Information Modelling (BIM) software, where professionals use complex tools to design and construct buildings. Researchers typically study behaviour through two complementary lenses: cognitive models, which explain why people act, and behavioural models, which capture what they do. Cognitive models offer interpretive depth but are resource-intensive and static. Behavioural models are scalable but often lack interpretability. Despite their interdependence, the two have largely been studied in isolation.</p>
+        <p>Large language model (LLM) persona agents offer a promising bridge between them. However, existing research tends to treat personas as fictional or static, so they fail to reflect how real-world behaviour changes over time.</p>
+        <p>To address this, I developed a hybrid multimodal human–AI workflow that connects cognitive reasoning with behavioural clusters, derived through principal component analysis (PCA) and clustering. The result is adaptive LLM persona agents that simulate cognitive processes grounded in behavioural data. I validated the approach on a dataset of over 100 million real-world interactions. The work also contributes a model for human–AI collaboration in LLM persona research.</p>
+
+        <h2 class="has-gradient-color">Keywords</h2>
+        <ul class="keywords">
+          <li>LLM persona agents</li>
+          <li>Human behaviour modelling</li>
+          <li>Cognitive modelling</li>
+          <li>Human–AI collaboration</li>
+          <li>Generative AI</li>
+        </ul>
+
+        <h2 class="has-gradient-color">Related Publications</h2>
+        <ol class="pub-list">
+          <li class="pub">
+            <h3 class="pub-title"><a href="https://aaltodoc.aalto.fi/items/59aa707f-3d2c-47b0-8060-61dfc9698924" target="_blank" rel="noopener">Unveiling the mind in action: Simulating cognitive reasoning in behaviours with large language model persona agents</a></h3>
+            <p class="pub-authors"><strong>Tervola, S.</strong></p>
+            <p class="pub-venue">Master’s thesis, Aalto University · 2025 <a class="pub-link" href="https://aaltodoc.aalto.fi/items/59aa707f-3d2c-47b0-8060-61dfc9698924" target="_blank" rel="noopener">Aaltodoc ↗</a></p>
+          </li>
+        </ol>
+      </div>
+    </article>
+  </main>
+
+</div>
+
+<script src="site.js"></script>
+<script src="crayon.js"></script>
+<script src="icons.js"></script>
+</body>
+</html>
