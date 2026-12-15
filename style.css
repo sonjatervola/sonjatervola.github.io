@@ -123,30 +123,24 @@ ol > li + li { margin-top: 2rem; }
 }
 .header p { display: none; margin-bottom: 0; }
 
-/* ============ Left menu (stacked buttons with hard shadows) ============ */
+/* ============ Left menu (stacked buttons, no shadow) ============ */
 .menu { padding: var(--vertical-rhythm); width: max(var(--menu-width), 15vw); }
 .menu nav { width: 100%; }
 .menu .nav-link {
-  display: block; width: 100%; position: relative; z-index: 1;
+  display: block; width: 100%; position: relative;
   padding: 1rem; text-align: center; text-decoration: none; color: inherit;
   background: rgb(var(--paper));
   border: 1px solid rgb(var(--ink));
   font-family: var(--secondary-font); font-weight: 700;
-  transition: .3s;
+  transition: background-color .3s, color .3s;
 }
+/* Neighbouring buttons share one border line instead of a doubled one */
+.menu .nav-link + .nav-link { margin-top: -1px; }
 .menu .nav-link span { font-size: var(--fs-title); }
-.menu .nav-link:hover, .menu .nav-link:focus, .menu .nav-link[aria-current="page"] {
+.menu .nav-link:hover, .menu .nav-link:focus-visible, .menu .nav-link[aria-current="page"] {
   background: rgb(var(--secondary)); color: rgb(var(--on-accent)); outline: none;
 }
 @media (min-width: 700px) {
-  .menu .nav-link { box-shadow: .8rem .8rem 0 rgb(var(--ink)); }
-  .menu .nav-link:hover, .menu .nav-link:focus {
-    transform: translate(6px, 6px); box-shadow: 3px 3px 0 rgb(var(--ink));
-  }
-  .menu .nav-link:nth-child(2){z-index:2} .menu .nav-link:nth-child(3){z-index:3}
-  .menu .nav-link:nth-child(4){z-index:4} .menu .nav-link:nth-child(5){z-index:5}
-  .menu .nav-link:nth-child(6){z-index:6} .menu .nav-link:nth-child(7){z-index:7}
-  .menu .nav-link:nth-child(8){z-index:8} .menu .nav-link:nth-child(9){z-index:9}
   .menu .nav-toggle { display: none; }
 }
 @media (max-height: 800px) {
@@ -516,3 +510,20 @@ ol > li + li { margin-top: 2rem; }
   display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
   border: 1px solid rgb(var(--ink)); box-shadow: .3rem .3rem 0 rgb(var(--ink));
 }
+
+/* "Get in touch" logo above the email: a crayon speech bubble (icons.js) with the words on top */
+.get-in-touch { position: relative; width: 230px; height: 70px; margin-bottom: .7rem; }
+.get-in-touch .crayon-icon { position: absolute; inset: 0; width: 100%; height: 100%; }
+.get-in-touch h2 {
+  position: absolute; left: 0; top: 0; width: calc(230px * 444 / 560); height: calc(70px * 144 / 170);
+  display: flex; align-items: center; justify-content: center; margin: 0;
+  font-family: var(--secondary-font); font-weight: 700; font-size: 1.15rem;
+  text-transform: uppercase; letter-spacing: .02em; color: rgb(var(--ink));
+}
+
+/* Crayon name (drawn by icons.js): the real text is kept but made invisible under the drawing */
+.header h1 a { position: relative; display: inline-block; }
+.header h1 .crayon-title-text { display: inline-block; }
+.header h1 a.is-crayon .crayon-title-text { color: transparent; -webkit-text-fill-color: transparent; }
+.header h1 a.is-crayon:hover, .header h1 a.is-crayon:focus { text-decoration: none; background: none; }
+.crayon-title { position: absolute; left: -6px; top: -6px; pointer-events: none; }

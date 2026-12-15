@@ -26,12 +26,13 @@
       return a + (b - a) * u;
     };
 
-    const css = canvas.clientWidth || 26;
+    const cssW = canvas.clientWidth || 26, cssH = canvas.clientHeight || cssW;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const px = Math.round(css * dpr * 2.2);        // draw big, show small: fine crayon grain
-    canvas.width = canvas.height = px;
+    const px = Math.round(cssW * dpr * 2.2);       // draw big, show small: fine crayon grain
+    const py = Math.round(cssH * dpr * 2.2);
+    canvas.width = px; canvas.height = py;
     const ctx = canvas.getContext('2d');
-    const k = px / 100;                            // 100-unit drawing box
+    const k = px / (+canvas.dataset.box || 100);   // drawing box is 100 units wide (data-box overrides)
     const W = 9;                                   // crayon width in drawing units
 
     const tooth = (x, y) => {
@@ -147,6 +148,32 @@
         stroke([[31, 40], [31, 74]], C.white, W);
         stroke([[47, 74], [47, 27], [55, 27], ...arc(56, 50, 20, 23, -Math.PI / 2, Math.PI / 2, 14), [47, 74]], C.white, W);
       },
+      // "Get in touch" logo: a speech bubble with its tail pointing down at the
+      // email, and a paper plane looping away. Drawn in a 560 x 170 box; the words
+      // themselves are real text laid over the bubble.
+      touch() {
+        const x0 = 14, y0 = 16, x1 = 430, y1 = 128, r = 30;
+        const corner = (cx, cy, a0) => arc(cx, cy, r, r, a0, a0 + Math.PI / 2, 6);
+        const bubble = [
+          [x0 + r, y0], [x1 - r, y0 + 1], ...corner(x1 - r, y0 + r, -Math.PI / 2),
+          [x1 + 1, y1 - r], ...corner(x1 - r, y1 - r, 0),
+          [118, y1 + 1], [62, 162], [78, y1],            // the tail
+          [x0 + r, y1], ...corner(x0 + r, y1 - r, Math.PI / 2),
+          [x0 - 1, y0 + r], ...corner(x0 + r, y0 + r, Math.PI), [x0 + r + 6, y0 - 1]
+        ];
+        stroke(bubble, C.orange, W * 1.05);
+        // paper plane
+        const plane = [[452, 58], [548, 14], [512, 92]];
+        hatch(plane, C.blue, W * 0.8);
+        stroke([...plane, [452, 58]], C.blue, W * 0.8);
+        stroke([[548, 14], [494, 70], [500, 98]], C.white, W * 0.55);
+        // dotted loop trail behind it
+        const trail = [...arc(470, 118, 26, 22, -Math.PI * 0.15, Math.PI * 1.3, 18)];
+        for (let i = 0; i < trail.length - 1; i += 3) stroke([trail[i], trail[i + 1]], C.yellow, W * 0.55);
+        // two little sparkles
+        stroke([[18, 150], [30, 150]], C.yellow, W * 0.5); stroke([[24, 144], [24, 156]], C.yellow, W * 0.5);
+        stroke([[536, 132], [546, 132]], C.pink, W * 0.5); stroke([[541, 127], [541, 137]], C.pink, W * 0.5);
+      },
       // Teal tile with "RG"
       researchgate() {
         hatch(square(10, 10, 90, 90), C.teal);
@@ -155,14 +182,102 @@
         stroke([...arc(66, 51, 15, 22, -Math.PI * 0.2, -Math.PI * 1.85, 20), [81, 56], [68, 56]], C.white, W);
       }
     };
-    ctx.clearRect(0, 0, px, px);
+    ctx.clearRect(0, 0, px, py);
     (icons[canvas.dataset.icon] || (() => {}))();
   }
 
   const fresh = () => (Math.random() * 1e9) | 0;
   document.querySelectorAll('canvas.crayon-icon').forEach(cv => {
     draw(cv, fresh());
-    const link = cv.closest('a');
-    if (link) link.addEventListener('mouseenter', () => draw(cv, fresh()));
+    const host = cv.closest('a') || cv.parentElement;
+    if (host) host.addEventListener('mouseenter', () => draw(cv, fresh()));
   });
+})();
+
+/* Crayon name in the top-left header. The real text stays in the page (for search
+   engines and screen readers) but is made transparent; a canvas on top redraws the
+   same letters with waxy crayon grain and a slightly wobbly edge. Hover recolours it
+   orange with a fresh wobble. */
+(() => {
+  const link = document.querySelector('.header h1 a');
+  if (!link || !window.CanvasRenderingContext2D) return;
+  const text = link.textContent.trim();
+  link.innerHTML = '<span class="crayon-title-text"></span><canvas class="crayon-title" aria-hidden="true"></canvas>';
+  const span = link.querySelector('span'), cv = link.querySelector('canvas');
+  span.textContent = text;
+  const PAD = 6;                                      // room for the wobble, in CSS px
+
+  function draw(color) {
+    const cs = getComputedStyle(span);
+    const w = span.offsetWidth, h = span.offsetHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2) * 1.5;
+    const W = Math.round((w + PAD * 2) * dpr), H = Math.round((h + PAD * 2) * dpr);
+    cv.width = W; cv.height = H;
+    cv.style.width = (w + PAD * 2) + 'px'; cv.style.height = (h + PAD * 2) + 'px';
+
+    // 1. the letters as a plain mask
+    const m = document.createElement('canvas'); m.width = W; m.height = H;
+    const mc = m.getContext('2d');
+    mc.scale(dpr, dpr);
+    mc.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if ('letterSpacing' in mc && cs.letterSpacing !== 'normal') mc.letterSpacing = cs.letterSpacing;
+    mc.textBaseline = 'middle';
+    const label = cs.textTransform === 'uppercase' ? text.toUpperCase() : text;
+    // wrap the words the same way the page does when the column is narrow
+    const lines = [];
+    for (const word of label.split(/\s+/)) {
+      const last = lines[lines.length - 1];
+      if (last !== undefined && mc.measureText(last + ' ' + word).width <= w + 1) lines[lines.length - 1] = last + ' ' + word;
+      else lines.push(word);
+    }
+    const lh = h / lines.length, fs = parseFloat(cs.fontSize);
+    lines.forEach((line, i) => {
+      const lw = mc.measureText(line).width;
+      const x = cs.textAlign === 'center' ? PAD + (w - lw) / 2 : cs.textAlign === 'right' ? PAD + w - lw : PAD;
+      mc.fillText(line, x, PAD + lh * (i + 0.5) + fs * 0.04);
+    });
+    const mask = mc.getImageData(0, 0, W, H).data;
+
+    // 2. crayon it: wobble the edge, knock out "paper tooth", vary the pressure
+    const s = Math.random() * 1000;
+    const ph = [Math.random() * 6, Math.random() * 6, Math.random() * 6];
+    const wob = (x, y) => [
+      (Math.sin(y / (7 * dpr) + s) + 0.5 * Math.sin(x / (3.1 * dpr) + ph[0])) * 0.9 * dpr,
+      (Math.sin(x / (8 * dpr) + s * 1.3) + 0.5 * Math.sin(y / (2.7 * dpr) + ph[1])) * 0.9 * dpr
+    ];
+    const seed = (s * 1e3) | 0;
+    const tooth = (x, y) => {
+      let q = (Math.floor(x / (1.25 * dpr)) * 374761393 + Math.floor(y / (0.8 * dpr)) * 668265263) ^ seed;
+      q = Math.imul(q ^ (q >>> 13), 1274126177);
+      return ((q ^ (q >>> 16)) >>> 0) / 4294967296;
+    };
+    const [r, g, b] = color;
+    const out = new ImageData(W, H), d = out.data;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const [ox, oy] = wob(x, y);
+        const sx = Math.round(x + ox), sy = Math.round(y + oy);
+        if (sx < 0 || sy < 0 || sx >= W || sy >= H) continue;
+        const a = mask[(sy * W + sx) * 4 + 3] / 255;
+        if (a < 0.35) continue;
+        if (tooth(x, y) < 0.14) continue;
+        const streak = 0.82 + 0.18 * Math.sin((x * 0.55 + y) / dpr * 0.9 + ph[2]);
+        const i = (y * W + x) * 4;
+        d[i] = r; d[i + 1] = g; d[i + 2] = b;
+        d[i + 3] = 255 * a * streak * (0.72 + Math.random() * 0.28);
+      }
+    }
+    cv.getContext('2d').putImageData(out, 0, 0);
+    link.classList.add('is-crayon');
+  }
+
+  const INK = [240, 234, 222], ORANGE = [240, 138, 36];
+  const go = () => draw(INK);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
+  link.addEventListener('mouseenter', () => draw(ORANGE));
+  link.addEventListener('mouseleave', go);
+  link.addEventListener('focus', () => draw(ORANGE));
+  link.addEventListener('blur', go);
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(go, 150); });
 })();
