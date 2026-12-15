@@ -1,7 +1,7 @@
 /* ============ Design tokens ============ */
 :root {
   --primary: 0, 0, 0;
-  --secondary: 220, 123, 35;   /* orange accent: active menu item, headings */
+  --secondary: 127, 214, 164;  /* mint accent (#7fd6a4): active menu item, headings */
   --tertiary: 92, 197, 102;    /* green */
   --black: 0, 0, 0;
   --white: 255, 255, 255;
@@ -10,13 +10,13 @@
      ink   = text, borders and the hard drop-shadows
      paper = menu buttons, toolbar buttons, the content box
      bg    = page background
-     on-accent = text sitting on the orange / coloured fills */
+     on-accent = text sitting on the mint / coloured fills */
   --bg: 18, 18, 18;          /* #121212 */
   --paper: 28, 28, 28;       /* #1c1c1c */
   --ink: 240, 234, 222;      /* #f0eade warm off-white */
   --on-accent: 18, 18, 18;
   --theme: var(--secondary);
-  --gradient: linear-gradient(90deg, #db770a, #5cc566);
+  --gradient: linear-gradient(90deg, #7fd6a4, #5cc566);
 
   --primary-font: "Hanken Grotesk", sans-serif;
   /* Heading font. Alternatives to try: "Fredoka" (rounded, playful), "Space Grotesk" (clean, techy) */
@@ -123,23 +123,27 @@ ol > li + li { margin-top: 2rem; }
 }
 .header p { display: none; margin-bottom: 0; }
 
-/* ============ Left menu (stacked buttons, no shadow) ============ */
+/* ============ Left menu (plain words; crayon underline + arrow drawn by icons.js) ============
+   Each item is just its word. On hover / keyboard focus a hand-drawn arrow swoops in
+   from the left and a mint crayon underline draws itself; the current page keeps both. */
 .menu { padding: var(--vertical-rhythm); width: max(var(--menu-width), 15vw); }
 .menu nav { width: 100%; }
 .menu .nav-link {
-  display: block; width: 100%; position: relative;
-  padding: 1rem; text-align: center; text-decoration: none; color: inherit;
-  background: rgb(var(--paper));
-  border: 1px solid rgb(var(--ink));
-  font-family: var(--secondary-font); font-weight: 700;
-  transition: background-color .3s, color .3s;
+  display: block; width: fit-content; max-width: 100%; position: relative;
+  padding: .55rem 0 .55rem 2.6rem; text-align: left; text-decoration: none; color: rgb(var(--ink));
+  font-family: var(--secondary-font); font-weight: 700; text-transform: uppercase;
+  transition: transform .25s ease, color .25s;
 }
-/* Neighbouring buttons share one border line instead of a doubled one */
-.menu .nav-link + .nav-link { margin-top: -1px; }
-.menu .nav-link span { font-size: var(--fs-title); }
-.menu .nav-link:hover, .menu .nav-link:focus-visible, .menu .nav-link[aria-current="page"] {
-  background: rgb(var(--secondary)); color: rgb(var(--on-accent)); outline: none;
-}
+.menu .nav-link span { font-size: var(--fs-title); display: inline-block; position: relative; z-index: 1; }
+.menu .nav-link:focus-visible { outline: none; }
+.menu .nav-link[aria-current="page"] { color: rgb(var(--secondary)); transform: translateX(6px); }
+.menu .nav-link:hover, .menu .nav-link:focus-visible { transform: translateX(6px); }
+/* the two crayon drawings, hidden until hover, then wiped in from the left */
+.menu .nav-ul, .menu .nav-arrow { position: absolute; pointer-events: none; clip-path: inset(0 100% 0 0); transition: clip-path .3s ease-out; }
+.menu .nav-ul { transition-delay: .12s; }
+.menu .nav-link:hover .nav-ul, .menu .nav-link:hover .nav-arrow,
+.menu .nav-link:focus-visible .nav-ul, .menu .nav-link:focus-visible .nav-arrow,
+.menu .nav-link[aria-current="page"] .nav-ul, .menu .nav-link[aria-current="page"] .nav-arrow { clip-path: inset(0 0 0 0); }
 @media (min-width: 700px) {
   .menu .nav-toggle { display: none; }
 }
@@ -438,7 +442,11 @@ ol > li + li { margin-top: 2rem; }
 }
 .page--content .tl-card h3 { margin: 0 0 .4em; color: rgb(var(--ink)); font-size: 1.05em; line-height: 1.25; }
 .tl-card p { margin: 0; line-height: 1.35; }
-.page--content .tl-card .pub-link { display: inline-block; margin: .6em 0 0; }
+.page--content .tl-card .pub-link {
+  display: inline-block; margin: .6em 0 0; font-family: var(--secondary-font); font-weight: 700;
+  text-transform: uppercase; font-size: .8em; color: rgb(var(--theme)); text-decoration: none;
+}
+.page--content .tl-card .pub-link:hover { text-decoration: underline; }
 #site.no-toolbar .footer-mark--dark { margin-top: .4rem; }
 /* Slightly shorter top row so the landing page still fits a laptop screen with the newer font */
 @media (min-width: 700px) {
@@ -527,3 +535,9 @@ ol > li + li { margin-top: 2rem; }
 .header h1 a.is-crayon .crayon-title-text { color: transparent; -webkit-text-fill-color: transparent; }
 .header h1 a.is-crayon:hover, .header h1 a.is-crayon:focus { text-decoration: none; background: none; }
 .crayon-title { position: absolute; left: -6px; top: -6px; pointer-events: none; }
+/* Mint crayon underline: hidden, then wiped in from the left on hover / keyboard focus */
+.crayon-underline {
+  position: absolute; pointer-events: none;
+  clip-path: inset(0 100% 0 0); transition: clip-path .35s ease-out;
+}
+.header h1 a:hover .crayon-underline, .header h1 a:focus-visible .crayon-underline { clip-path: inset(0 0 0 0); }
